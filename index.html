@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Game</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess The Number - RGB Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+  <div class="menu-icon" id="menuBtn">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<div class="side-menu" id="sideMenu">
+  <div class="close-btn" id="closeMenu">&times;</div>
+  <div class="menu-content">
+    <h2>About Me</h2>
+    <p>I am <strong>3mmar_mo7</strong>, a creative developer passionate about building fun games and apps.</p>
+    <hr>
+    <a href="https://3mm3rmo7amed-amr11.github.io/My_wibsite/" target="_blank" class="portfolio-link">Visit My Portfolio</a>
+  </div>
+</div>
+  <div class="overlay" id="overlay"></div>
+  
+  <div class="description-box">
+    <p class="desc-en">Welcome! Try to guess the secret number in the fewest attempts and the shortest time. Challenge yourself!</p>
+    <p class="desc-ar">أهلاً بيك! حاول تخمن الرقم السري في أقل عدد محاولات وبأسرع وقت.. وريني شطارتك واكسر رقمك القياسي!</p>
+  </div>
+
+  <div class="game-container" id="gameBox">
+    <h1>Guess The Number</h1>
+
+    <select id="level">
+      <option value="50">Easy (1-50)</option>
+      <option value="100" selected>Medium (1-100)</option>
+      <option value="500">Hard (1-500)</option>
+    </select>
+
+    <p id="rangeText">Guess a number between 1 and 100</p>
+
+    <input type="number" id="guessInput" placeholder="Enter your guess">
+    <button id="checkBtn">Check</button>
+    <button id="resetBtn">Restart</button>
+    <button id="modeBtn">Dark / Light</button>
+
+    <p id="message"></p>
+    <p id="attempts">Attempts: 0</p>
+    <p id="time">Time: 0s</p>
+    <p id="score">Score: 0</p>
+  </div>
+
+  <div class="how-to-play">
+    <h3>How to Play / إزاي تلعب</h3>
+    <div class="instructions">
+      <div class="en-side">
+        <h4>English:</h4>
+        <ul>
+          <li>Select difficulty, type a number, and press <strong>Check</strong>.</li>
+          <li>Follow hints: <strong>Too High</strong> or <strong>Too Low</strong>.</li>
+          <li><strong>Pro Tip:</strong> Always guess the middle number to win faster!</li>
+        </ul>
+      </div>
+      <div class="ar-side">
+        <h4>بالمصري:</h4>
+        <ul>
+          <li>اختار المستوى، اكتب الرقم، ودوس <strong>Check</strong>.</li>
+          <li>ركز مع المساعد: لو قالك <strong>Too High</strong> رقمك كبير، ولو <strong>Too Low</strong> رقمك صغير.</li>
+          <li><strong>سر المكسب:</strong> خمن الرقم اللي في النص بالظبط عشان تحصر الإجابة وتكسب بسرعة!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="signature">3mmar_mo7</div>
+  
+  <audio id="winSound" src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3"></audio>
+  <audio id="loseSound" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

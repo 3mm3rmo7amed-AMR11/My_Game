@@ -1,0 +1,180 @@
+body {
+  font-family: Arial, sans-serif;
+  transition: 0.5s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+body.dark { background: #0f0f0f; color: white; }
+body.light { background: #f2f2f2; color: black; }
+
+/* وصف اللعبة */
+.description-box {
+  text-align: center;
+  max-width: 500px;
+  margin-bottom: 20px;
+}
+.desc-en { font-weight: bold; color: #4caf50; margin: 5px 0; }
+.desc-ar { color: #2196f3; direction: rtl; margin: 5px 0; }
+
+/* حاوية اللعبة */
+.game-container {
+  background: #222;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  width: 330px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  transition: 0.4s;
+  border: 4px solid transparent; /* إطار شفاف في البداية */
+}
+body.light .game-container { background: white; border: 1px solid #ddd; }
+
+input, select {
+  width: 80%; padding: 10px; margin: 10px 0;
+  border-radius: 8px; border: 1px solid #444;
+}
+
+button {
+  padding: 10px 15px; margin: 5px;
+  cursor: pointer; border: none; border-radius: 5px; font-weight: bold;
+}
+#checkBtn { background: #2ecc71; color: white; }
+#resetBtn { background: #e74c3c; color: white; }
+#modeBtn { background: #95a5a6; color: white; }
+
+/* تأثير الـ RGB على المربع فقط */
+@keyframes rgbGlow {
+  0% { border-color: #ff0000; box-shadow: 0 0 20px #ff0000; }
+  33% { border-color: #00ff00; box-shadow: 0 0 20px #00ff00; }
+  66% { border-color: #0000ff; box-shadow: 0 0 20px #0000ff; }
+  100% { border-color: #ff0000; box-shadow: 0 0 20px #ff0000; }
+}
+
+.game-container.win-effect {
+  animation: rgbGlow 1.5s linear infinite;
+  transform: scale(1.03);
+}
+
+/* دليل اللعب */
+.how-to-play {
+  background: rgba(100, 100, 100, 0.1);
+  padding: 15px; border-radius: 10px;
+  margin-top: 30px; max-width: 600px; width: 90%;
+  border: 1px dashed #666;
+}
+.instructions { display: flex; gap: 20px; }
+.ar-side { direction: rtl; text-align: right; border-right: 1px solid #555; padding-right: 15px; }
+.how-to-play h3 { text-align: center; color: #ffeb3b; margin-top: 0; }
+ul { font-size: 14px; }
+
+@media (max-width: 500px) { .instructions { flex-direction: column; } .ar-side { border-right: none; border-top: 1px solid #555; padding-top: 10px; } }
+/* تنسيق التوقيع */
+.signature {
+  position: fixed; /* يفضل مكانه ثابت حتى لو نزلت بالصفحة */
+  bottom: 20px;    /* مسافة من تحت */
+  left: 20px;      /* مسافة من الشمال */
+  font-family: 'cursive', 'Brush Script MT', 'Segoe Print', Arial; /* أنواع خطوط تشبه التوقيع */
+  font-size: 22px;
+  font-style: italic; /* مائل */
+  color: #888;      /* لون رمادي هادي عشان ميزحمش العين */
+  opacity: 0.7;     /* شفافية بسيطة */
+  letter-spacing: 1px;
+  user-select: none; /* عشان محدش يعرف يعمل له Select */
+  transition: 0.3s;
+}
+
+/* حركة لما تلمس التوقيع بالماوس */
+.signature:hover {
+  color: #2ecc71;  /* يقلب أخضر (نفس لون الـ RGB) */
+  opacity: 1;
+  transform: scale(1.1); /* يكبر شوية */
+  cursor: default;
+}
+
+/* عشان التوقيع يظهر كويس في الـ Light Mode */
+body.light .signature {
+  color: #333;
+}
+/* زر الثلاث شرط */
+.menu-icon {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 30px;
+  height: 25px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 1001;
+}
+
+.menu-icon span {
+  display: block;
+  height: 4px;
+  width: 100%;
+  background: #2ecc71; /* لون أخضر */
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* القائمة الجانبية */
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -300px; /* مخفية في البداية */
+  width: 280px;
+  height: 100%;
+  background: #1a1a1a;
+  color: white;
+  z-index: 1002;
+  transition: 0.4s ease-in-out;
+  padding: 40px 20px;
+  box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+}
+
+.side-menu.active {
+  right: 0; /* تظهر عند إضافة Class active */
+}
+
+/* زر القفل */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  font-size: 30px;
+  cursor: pointer;
+  color: #e74c3c;
+}
+
+.menu-content h2 { color: #2ecc71; margin-bottom: 20px; }
+.menu-content p { line-height: 1.6; font-size: 16px; color: #ccc; }
+
+.portfolio-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 15px;
+  background: #2ecc71;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.portfolio-link:hover { background: #27ae60; transform: translateY(-3px); }
+
+/* طبقة التعتيم */
+.overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  z-index: 1000;
+}
+.overlay.active { display: block; }
